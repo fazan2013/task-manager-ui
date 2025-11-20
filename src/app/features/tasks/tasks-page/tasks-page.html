@@ -1,0 +1,28 @@
+<mat-toolbar color="primary">
+  <span>Task Manager</span>
+  <span class="spacer"></span>
+  <span class="subtitle"></span>
+</mat-toolbar>
+
+<div class="page-container">
+  <!-- LEFT: LIST -->
+  <div class="left-pane">
+    <app-task-list
+      [tasks]="tasks"
+      [loading]="isLoading"
+      (taskSelected)="onTaskSelected($event)"
+      (filterChanged)="onFilterChanged($event)">
+    </app-task-list>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="right-pane">
+    <app-task-form
+      [selectedTask]="selectedTask"
+      (createTask)="onCreateTask($event)"
+      (updateTask)="onUpdateTask($event)"
+      (deleteTask)="onDeleteTask()"
+      (clearSelection)="onClearSelection()">
+    </app-task-form>
+  </div>
+</div>
